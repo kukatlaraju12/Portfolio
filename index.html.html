@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raju Kukatla — Portfolio</title>
+  <link rel="icon" href="photo/icon.png" type="image/x-icon">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#9aa4b2; --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Arial;color:#e6eef6;background:linear-gradient(180deg,var(--bg) 0%, #071024 100%);-webkit-font-smoothing:antialiased}
+
+    header{padding:36px 20px;text-align:center;position:relative;overflow:hidden}
+    .hero{max-width:1100px;margin:0 auto;color:white}
+    .name{font-size:2.1rem;font-weight:700;letter-spacing:0.4px;margin:0}
+    .subtitle{margin-top:8px;font-size:1.05rem;color:var(--muted);min-height:28px}
+
+    .typing{display:inline-block;border-right:2px solid var(--accent);padding-right:6px;white-space:nowrap;overflow:hidden}
+
+    nav{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a:hover{color:white;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02))}
+
+    main{max-width:1100px;margin:28px auto;padding:0 20px}
+    section{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:14px;padding:28px;margin-bottom:20px;box-shadow:0 6px 20px rgba(2,6,23,0.6);transform:translateY(10px);opacity:0}
+
+    .cols{display:grid;grid-template-columns:1fr 340px;gap:24px}
+    .card{background:var(--card);border-radius:12px;padding:18px}
+
+    /* Projects grid - improved/responsive */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
+    .project{background:var(--glass);padding:14px;border-radius:10px;backdrop-filter:blur(6px);transition:transform .35s ease, box-shadow .35s ease;min-height:210px;display:flex;flex-direction:column}
+    .project:hover{transform:translateY(-8px);box-shadow:0 12px 30px rgba(2,6,23,0.6)}
+    .project img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+
+    /* ensure anchor doesn't inherit link color inside card */
+    .project-link { text-decoration:none; color:inherit; display:block; }
+    .project .title { margin:6px 0;color:white;font-size:1.05rem }
+    .project p { color:var(--muted); font-size:14px; margin:0 0 8px 0; line-height:1.45 }
+    .project .tech { margin-top:auto; font-size:13px; color:var(--muted) }
+    .project .cta { margin-top:10px;font-size:13px;color:var(--accent);font-weight:700 }
+
+    /* Skill bars */
+    .skill{margin-bottom:10px}
+    .skill .label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .bar{height:10px;background:var(--glass-2);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7c3aed);width:0%;border-radius:999px;transition:width 1s ease}
+
+    /* Footer */
+    footer{color:var(--muted);text-align:center;padding:18px;font-size:13px}
+
+    @media (max-width:880px){.cols{grid-template-columns:1fr}}
+    .reveal{animation:slideUp .8s forwards;}
+    @keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .accent-circle{position:absolute;right:-80px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(6,182,212,0.12), transparent 40%);filter:blur(24px);transform:scale(.9)}
+    .download-btn{display:inline-block;padding:10px 14px;background:linear-gradient(90deg,var(--accent),#7c3aed);color:#042028;border-radius:10px;font-weight:700;text-decoration:none;margin-top:10px}
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="photo/profile.jpg" alt="Raju Photo" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);margin-bottom:14px;">
+  <div class="accent-circle"></div>
+  <div class="hero">
+    <h1 class="name">Raju Kukatla</h1>
+    <div class="subtitle"> <span class="typing" id="typing"></span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="about" class="reveal">
+    <div class="cols">
+      <div>
+        <h2 style="margin-top:0;color:white">About Me</h2>
+        <p style="color:var(--muted);line-height:1.6">I am a B.Tech final-year student at CJIT (JNTUH). I build reliable, Developed backend systems in Java and create clean frontends with modern HTML/CSS and JavaScript. I enjoy solving real-time problems — both of the Smart Agriculture Monitoring System and Zigbee-based Nearby Vehicle Accident Alert System are examples of that. I'm eager to learn, collaborate, and deliver impact.</p>
+        <a class="download-btn" href="#contact">Get Contact</a>
+      </div>
+
+      <aside class="card" style="max-width:320px;">
+        <img src="photo/profile.jpg" alt="My Photo" style="width:100%;border-radius:12px;margin-bottom:12px;">
+        <h3 style="margin:0 0 10px 0;color:white">Quick Info</h3>
+        <p style="margin:6px 0;color:var(--muted)"><strong>Degree:</strong> B.Tech (ECE) — Final Year</p>
+        <p style="margin:6px 0;color:var(--muted)"><strong>University:</strong> JNTUH — CJIT</p>
+        <p style="margin:6px 0;color:var(--muted)"><strong>Focus:</strong> Full Stack Java</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal" style="animation-delay:.08s">
+    <h2 style="margin-top:0;color:white">Skills</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div>
+        <div class="skill"><div class="label"><span>Java</span><span>90%</span></div><div class="bar"><i style="width:0%" data-w="90"></i></div></div>
+        <div class="skill"><div class="label"><span>HTML / CSS</span><span>85%</span></div><div class="bar"><i style="width:0%" data-w="85"></i></div></div>
+        <div class="skill"><div class="label"><span>JavaScript</span><span>75%</span></div><div class="bar"><i style="width:0%" data-w="75"></i></div></div>
+      </div>
+      <div>
+        <div class="skill"><div class="label"><span>SQL / MySQL</span><span>80%</span></div><div class="bar"><i style="width:0%" data-w="80"></i></div></div>
+        <div class="skill"><div class="label"><span>Problem Solving</span><span>88%</span></div><div class="bar"><i style="width:0%" data-w="88"></i></div></div>
+        <div class="skill"><div class="label"><span>Embedded / Zigbee</span><span>70%</span></div><div class="bar"><i style="width:0%" data-w="70"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal" style="animation-delay:.16s">
+    <h2 style="margin-top:0;color:white">Projects</h2>
+
+    <div class="projects">
+
+      <!-- Smart Agriculture -->
+      <a class="project-link" href="https://github.com/kukatlaraju12/smart-agriculture" target="_blank" rel="noopener noreferrer">
+        <div class="project" style="cursor:pointer;">
+          <img src="photo/Smart Agriculture.png" alt="Smart Agriculture Monitoring System">
+          <div class="title">Smart Agriculture Monitoring System</div>
+          <p>Real-time IoT system to monitor soil moisture, humidity, and temperature. Automates irrigation using sensors with relay + water pump setup.</p>
+          <div class="tech">Tech: Soil Moisture Sensor, Relay Module, Water Pump, NodeMCU/Arduino</div>
+          <div class="cta">➤ View Source on GitHub</div>
+        </div>
+      </a>
+
+      <!-- Zigbee -->
+      <a class="project-link" href="https://github.com/kukatlaraju12/ZIGBEE_Project" target="_blank" rel="noopener noreferrer">
+        <div class="project" style="cursor:pointer;">
+          <img src="photo/Zigbee Based.png" alt="Zigbee Accident Alert System">
+          <div class="title">Zigbee-based Vehicle Accident Alert System</div>
+          <p>Embedded solution using Zigbee modules to detect accidents and broadcast alerts instantly to nearby vehicles and base station.</p>
+          <div class="tech">Tech: Zigbee, Microcontrollers, Java</div>
+          <div class="cta">➤ View Source on GitHub</div>
+        </div>
+      </a>
+
+      <!-- Real-Time Bus -->
+      <a class="project-link" href="https://github.com/kukatlaraju12/Real_Bus_Manitaring-_System" target="_blank" rel="noopener noreferrer">
+        <div class="project" style="cursor:pointer;">
+          <img src="photo/Real time bus.png" alt="Real-Time Bus Monitoring System">
+          <div class="title">Real-Time Bus Monitoring System</div>
+          <p>A real-time transport tracking system using Raspberry Pi and NodeMCU. Continuously monitors bus location and sends live updates to the cloud.</p>
+          <div class="tech">Tech: Raspberry Pi, NodeMCU, GPS Module, IoT, Sensors, Web Dashboard</div>
+          <div class="cta">➤ View Source on GitHub</div>
+        </div>
+      </a>
+
+      <!-- Juice Bar -->
+      <a class="project-link" href="https://github.com/your-username/juice-bar-gui" target="_blank" rel="noopener noreferrer">
+        <div class="project" style="cursor:pointer;">
+          <img src="photo/Juice Bar.png" alt="GUI Juice Bar Project">
+          <div class="title">GUI — Juice Bar</div>
+          <p>A real-time GUI billing system for a Juice Bar. Allows item selection, auto-price calculation, bill generation, and receipt printing.</p>
+          <div class="tech">Tech: Java Swing, OOP, File I/O</div>
+          <div class="cta">➤ View Source on GitHub</div>
+        </div>
+      </a>
+
+      <!-- ATM -->
+      <a class="project-link" href="https://github.com/kukatlaraju12/CUI_ATM_Simulation" target="_blank" rel="noopener noreferrer">
+        <div class="project" style="cursor:pointer;">
+          <img src="photo/ATM (2).png" alt="ATM Simulation Project">
+          <div class="title">ATM Simulation</div>
+          <p>A simulated ATM system with authentication, deposit/withdrawal, balance check, and mini-statement features.</p>
+          <div class="tech">Tech: Java, OOP, File Handling / SQLite</div>
+          <div class="cta">➤ View Source on GitHub</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="contact" class="reveal" style="animation-delay:.24s">
+    <h2 style="margin-top:0;color:white">Contact</h2>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kukatlaraju417@gmail.com" target="_blank" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:white;">
+        <img src="photo/Gmail logo.png" style="width:26px;height:26px;">
+        <span style="color:var(--muted)">kukatlaraju417@gmail.com</span>
+      </a>
+      <a href="tel:+919381707798" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:white;">
+        <img src="photo/Phone Logo.png" style="width:26px;height:26px;">
+        <span style="color:var(--muted)">+91 93817 07798</span>
+      </a>
+      <a href="https://www.linkedin.com/in/raju-kukatla-4772b12a3" target="_blank" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:white;">
+        <img src="photo/Linkedin logo.png" style="width:26px;height:26px;">
+        <span style="color:var(--muted)">LinkedIn Profile</span>
+      </a>
+      <a href="https://github.com/kukatlaraju12" target="_blank" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:white;">
+        <img src="photo/github logo.png" style="width:26px;height:26px;">
+        <span style="color:var(--muted)">GitHub Profile</span>
+      </a>
+      <a href="https://www.instagram.com/mr.raju_7258?igsh=OTlndzh4eXNqN2Fw" target="_blank" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:white;">
+        <img src="photo/insta logo.png" style="width:26px;height:26px;">
+        <span style="color:var(--muted)">Instagram</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 Raju Kukatla — Built with care
+</footer>
+
+<script>
+// Typing effect
+const phrases = ["Full Stack Java Developer","B.Tech ECE — Final Year","Smart IoT & Embedded systems","Problem Solver & Quick Learner"]; 
+let idx=0, pos=0, forward=true;
+const el = document.getElementById('typing');
+function step(){
+  const word = phrases[idx];
+  if(forward){
+    pos++; if(pos<=word.length) el.textContent = word.slice(0,pos);
+    if(pos===word.length) { forward=false; setTimeout(step, 900); return }
+  } else {
+    pos--; if(pos>=0) el.textContent = word.slice(0,pos);
+    if(pos===0){ forward=true; idx=(idx+1)%phrases.length }
+  }
+  setTimeout(step, forward?80:30);
+}
+step();
+
+// Reveal on scroll & animate skill bars
+const revealEls = document.querySelectorAll('section.reveal');
+const skillBars = document.querySelectorAll('.bar > i');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity=1; e.target.style.transform='translateY(0)';
+      // animate bars when skills section appears
+      if(e.target.id==='skills'){
+        skillBars.forEach((b,i)=>{
+          const w = b.getAttribute('data-w');
+          setTimeout(()=> b.style.width = w + '%', i*120);
+        })
+      }
+      observer.unobserve(e.target);
+    }
+  })
+},{threshold:0.12});
+revealEls.forEach(s=>observer.observe(s));
+</script>
+
+</body>
+</html>
